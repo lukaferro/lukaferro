@@ -21,12 +21,13 @@ test('svgDocument wraps body with size, accessible title and reduced-motion rule
   assert.match(svg, /<\/svg>$/);
 });
 
-test('generateStarfield is deterministic for given dimensions', () => {
+test('generateStarfield is deterministic for given dimensions and includes twinkling stars', () => {
   const a = generateStarfield(860, 260, 20);
   const b = generateStarfield(860, 260, 20);
 
   assert.equal(a, b);
   assert.equal((a.match(/<circle/g) ?? []).length, 20);
+  assert.match(a, /class="twinkle"/);
 });
 
 test('cardFrame draws deep space background, chrome gradients, starfield and border', () => {

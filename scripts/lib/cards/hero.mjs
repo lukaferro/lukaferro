@@ -8,8 +8,17 @@ const TEXT_X = 198;
 const PILL = { y: 186, height: 32, minWidth: 96, padding: 44, gap: 14, startX: 64, fontSize: 14 };
 const TELEMETRY = { cx: CARD_WIDTH - 142, cy: 108, r: 52 };
 
+const HERO_STYLE = `
+.orbit-spin{transform-origin:${TELEMETRY.cx}px ${TELEMETRY.cy}px;animation:orbit-spin 26s linear infinite}
+.trail-pulse{animation:trail-pulse 5.5s ease-in-out infinite}
+.halo-pulse{animation:halo-pulse 6s ease-in-out infinite}
+@keyframes orbit-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes trail-pulse{0%,100%{opacity:.32}50%{opacity:.78}}
+@keyframes halo-pulse{0%,100%{opacity:.16}50%{opacity:.42}}
+`;
+
 function renderAvatar(avatarDataUri, displayName) {
-  const halo = `<circle cx="${AVATAR.cx}" cy="${AVATAR.cy}" r="${AVATAR.r + 7}" fill="none" stroke="${COLORS.cosmicIce}" stroke-opacity=".22" stroke-width="1"/>`;
+  const halo = `<circle class="halo-pulse" cx="${AVATAR.cx}" cy="${AVATAR.cy}" r="${AVATAR.r + 7}" fill="none" stroke="${COLORS.cosmicIce}" stroke-opacity=".22" stroke-width="1"/>`;
   const ring = `<circle cx="${AVATAR.cx}" cy="${AVATAR.cy}" r="${AVATAR.r + 3}" fill="none" stroke="url(#chrome-stroke)" stroke-width="3"/>`;
   if (!avatarDataUri) {
     return [
@@ -30,8 +39,10 @@ function renderAvatar(avatarDataUri, displayName) {
 
 function renderCosmicTrails() {
   return [
+    '<g class="trail-pulse">',
     `<path d="M ${TEXT_X - 10} 92 Q ${TEXT_X + 160} 64 ${TEXT_X + 380} 90" fill="none" stroke="url(#cosmic-trail)" stroke-opacity=".48" stroke-width="2"/>`,
     `<path d="M ${TEXT_X + 24} 105 Q ${TEXT_X + 195} 82 ${TEXT_X + 410} 102" fill="none" stroke="url(#cosmic-trail)" stroke-opacity=".24" stroke-width="1"/>`,
+    '</g>',
   ].join('');
 }
 
@@ -55,9 +66,11 @@ function renderPills(languages) {
 function renderTelemetry(calendar) {
   return [
     `<g ${fadeDelay(200)}>`,
-    `<circle cx="${TELEMETRY.cx}" cy="${TELEMETRY.cy}" r="${TELEMETRY.r + 7}" fill="none" stroke="${COLORS.chromeMid}" stroke-opacity=".16" stroke-dasharray="4 6"/>`,
+    '<g class="orbit-spin">',
+    `<circle cx="${TELEMETRY.cx}" cy="${TELEMETRY.cy}" r="${TELEMETRY.r + 7}" fill="none" stroke="${COLORS.chromeMid}" stroke-opacity=".18" stroke-dasharray="4 6"/>`,
+    `<circle cx="${TELEMETRY.cx - TELEMETRY.r - 7}" cy="${TELEMETRY.cy}" r="3.5" fill="${COLORS.cosmicIce}" fill-opacity=".9"/>`,
+    '</g>',
     `<circle cx="${TELEMETRY.cx}" cy="${TELEMETRY.cy}" r="${TELEMETRY.r}" fill="${COLORS.surface}" fill-opacity=".68" stroke="url(#chrome-stroke)" stroke-opacity=".5"/>`,
-    `<circle cx="${TELEMETRY.cx - TELEMETRY.r - 14}" cy="${TELEMETRY.cy + 10}" r="3.5" fill="${COLORS.cosmicIce}" fill-opacity=".85"/>`,
     `<text x="${TELEMETRY.cx}" y="${TELEMETRY.cy + 6}" text-anchor="middle" font-size="38" font-weight="800" fill="url(#chrome-text)">${formatCompact(calendar.total)}</text>`,
     `<text x="${TELEMETRY.cx}" y="${TELEMETRY.cy + 27}" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="${COLORS.accentSoft}">CONTRIBUTIONS</text>`,
     `<text class="mono" x="${TELEMETRY.cx}" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="${COLORS.cosmicIce}">${formatNumber(calendar.activeDays)} active days</text>`,
@@ -80,5 +93,11 @@ export function renderHero(profile) {
     renderPills(profile.languages),
     renderTelemetry(profile.calendar),
   ].join('');
-  return svgDocument({ width: CARD_WIDTH, height: HEIGHT, title: `${profile.displayName} (@${profile.handle})`, body });
+  return svgDocument({
+    width: CARD_WIDTH,
+    height: HEIGHT,
+    title: `${profile.displayName} (@${profile.handle})`,
+    body,
+    style: HERO_STYLE,
+  });
 }

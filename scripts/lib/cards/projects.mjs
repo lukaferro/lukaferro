@@ -13,6 +13,11 @@ const DESCRIPTION = { fontSize: 13, maxLines: 2, lineHeight: 19 };
 const DONUT = { r: 30, stroke: 9, reserved: 98 };
 const NO_DESCRIPTION = 'No description provided.';
 
+const PROJECTS_STYLE = `
+.dot-pulse{animation:dot-pulse 2.8s ease-in-out infinite}
+@keyframes dot-pulse{0%,100%{opacity:.35}50%{opacity:1}}
+`;
+
 function renderHeader(count) {
   const padded = String(count).padStart(2, '0');
   return [
@@ -62,7 +67,7 @@ function renderFooterStatus(project, x, y, topLanguage) {
   if (project.stars > 0) {
     return `<text class="mono" x="${x}" y="${y}" text-anchor="end" font-size="12.5" fill="${COLORS.accentSoft}"><tspan fill="${topLanguage?.color ?? COLORS.cosmicIce}">★</tspan> ${formatNumber(project.stars)}</text>`;
   }
-  return `<text class="mono" x="${x}" y="${y}" text-anchor="end" font-size="12" fill="${COLORS.accentSoft}"><tspan fill="${COLORS.cosmicIce}">●</tspan> Active</text>`;
+  return `<text class="mono" x="${x}" y="${y}" text-anchor="end" font-size="12" fill="${COLORS.accentSoft}"><tspan class="dot-pulse" fill="${COLORS.cosmicIce}">●</tspan> Active</text>`;
 }
 
 function renderTile(project, index) {
@@ -94,5 +99,11 @@ export function renderProjects(profile) {
     renderHeader(profile.projects.length),
     profile.projects.map(renderTile).join(''),
   ].join('');
-  return svgDocument({ width: CARD_WIDTH, height, title: `${profile.displayName}'s selected builds`, body });
+  return svgDocument({
+    width: CARD_WIDTH,
+    height,
+    title: `${profile.displayName}'s selected builds`,
+    body,
+    style: PROJECTS_STYLE,
+  });
 }

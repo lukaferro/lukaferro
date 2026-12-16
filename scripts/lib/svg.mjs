@@ -15,8 +15,10 @@ text{font-family:${FONT_SANS}}
 .mono{font-family:${FONT_MONO}}
 .fade{animation:fade-up .7s cubic-bezier(.2,.7,.2,1) both}
 .cursor{animation:blink 1.1s steps(1) infinite}
+.twinkle{animation:twinkle 4.2s ease-in-out infinite}
 @keyframes fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:0}}
+@keyframes twinkle{0%,100%{opacity:.22}50%{opacity:.95}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important}}
 `;
 
@@ -47,8 +49,11 @@ export function generateStarfield(width, height, count = 48) {
     const cy = Math.round(next() * height * 10) / 10;
     const r = (0.6 + next() * 0.9).toFixed(2);
     const opacity = (0.22 + next() * 0.63).toFixed(2);
+    const dur = (3.4 + next() * 2.4).toFixed(1);
+    const delay = (next() * 4).toFixed(1);
     const fill = i % 2 === 0 ? '#ffffff' : '#dbeafe';
-    stars.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" opacity="${opacity}"/>`);
+    const anim = i % 4 === 0 ? ` class="twinkle" style="animation-duration:${dur}s;animation-delay:${delay}s"` : '';
+    stars.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" opacity="${opacity}"${anim}/>`);
   }
   return stars.join('');
 }

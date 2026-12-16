@@ -6,6 +6,11 @@ const BUTTON = { width: 250, height: 56, gap: 20 };
 
 const SOCIAL_DEFS = `<defs><linearGradient id="button-edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset=".5" stop-color="${COLORS.accentSoft}" stop-opacity=".45"/><stop offset="1" stop-color="${COLORS.cosmicIce}" stop-opacity=".85"/></linearGradient></defs>`;
 
+const SOCIAL_STYLE = `
+.signal-pulse{animation:signal-pulse 4s ease-in-out infinite}
+@keyframes signal-pulse{0%,100%{opacity:.6}50%{opacity:1}}
+`;
+
 function renderIcon(label, cx, cy) {
   const key = label.trim().toLowerCase();
   if (key === 'github') {
@@ -42,8 +47,14 @@ export function renderSocial(profile) {
   const body = [
     SOCIAL_DEFS,
     cardFrame({ width: CARD_WIDTH, height: HEIGHT, panel: true }),
-    `<text class="mono" x="${CARD_WIDTH / 2}" y="54" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="${COLORS.accentSoft}">SIGNAL // OPEN TO COLLABORATE</text>`,
+    `<text class="mono signal-pulse" x="${CARD_WIDTH / 2}" y="54" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="3" fill="${COLORS.accentSoft}">SIGNAL // OPEN TO COLLABORATE</text>`,
     profile.links.map((link, index) => renderButton(link, startX + index * (BUTTON.width + BUTTON.gap), y, index)).join(''),
   ].join('');
-  return svgDocument({ width: CARD_WIDTH, height: HEIGHT, title: `Find ${profile.displayName} online`, body });
+  return svgDocument({
+    width: CARD_WIDTH,
+    height: HEIGHT,
+    title: `Find ${profile.displayName} online`,
+    body,
+    style: SOCIAL_STYLE,
+  });
 }

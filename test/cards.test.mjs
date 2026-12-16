@@ -33,6 +33,9 @@ test('hero shows avatar, handle, location, name, tagline, languages and contribu
   assert.match(svg, />CSS</);
   assert.match(svg, /CONTRIBUTIONS/);
   assert.match(svg, /3 active days/);
+  assert.match(svg, /orbit-spin/);
+  assert.match(svg, /trail-pulse/);
+  assert.match(svg, /halo-pulse/);
   assert.doesNotMatch(svg, /TOTAL STARS/);
 });
 
@@ -66,6 +69,8 @@ test('stats shows the four telemetry metrics and language alloy breakdown', () =
   }
   assert.match(svg, />15</);
   assert.match(svg, />HTML 60%</);
+  assert.match(svg, /bar-grow/);
+  assert.match(svg, /bar-fill/);
 });
 
 test('projects lists selected builds and omits zero star counts', () => {
@@ -81,6 +86,7 @@ test('projects lists selected builds and omits zero star counts', () => {
   assert.match(svg, /updated 2026-10-01/);
   assert.match(svg, /updated n\/a/);
   assert.match(svg, /★<\/tspan> 2/);
+  assert.match(svg, /dot-pulse/);
   assert.doesNotMatch(svg, /★<\/tspan> 0/);
 });
 
@@ -103,6 +109,7 @@ test('team renders collaboration cards, badges, stack pills and escapes untruste
   assert.match(svg, />Clay-Vue</);
   assert.match(svg, />4 OPEN PRs</);
   assert.match(svg, />ApexCharts</);
+  assert.match(svg, /badge-pulse/);
 
   const escaped = renderTeam({
     ...PROFILE,
@@ -116,6 +123,7 @@ test('social renders header and one button per link', () => {
 
   assert.ok(isSvg(svg));
   assert.match(svg, /SIGNAL \/\/ OPEN TO COLLABORATE/);
+  assert.match(svg, /signal-pulse/);
   assert.match(svg, />GitHub</);
   assert.match(svg, />@lukaferro</);
   assert.match(svg, />Portfolio</);

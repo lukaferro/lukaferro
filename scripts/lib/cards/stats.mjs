@@ -7,6 +7,11 @@ const TILES = { x: 44, y: 120, gap: 18, height: 108, padding: 22 };
 const BAR = { height: 7, offset: 86 };
 const ALLOY = { x: 44, y: 250, width: CARD_WIDTH - 88, height: 10 };
 
+const STATS_STYLE = `
+.bar-fill{transform-box:fill-box;transform-origin:left center;animation:bar-grow 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bar-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+`;
+
 // Progress bars fill up as each metric approaches these milestones.
 const METRICS = [
   { label: 'Contributions', key: 'contributions', goal: 500, textColor: COLORS.cosmicIce, barFill: 'url(#bar-cosmic)' },
@@ -37,7 +42,7 @@ function renderTile(metric, value, index) {
     `<text x="${x + TILES.padding}" y="${TILES.y + 32}" font-size="13.5" font-weight="700" letter-spacing=".8" fill="${COLORS.accentSoft}">${metric.label}</text>`,
     `<text x="${x + TILES.padding}" y="${TILES.y + 72}" font-size="36" font-weight="800" fill="${metric.textColor}">${formatNumber(value)}</text>`,
     `<rect x="${x + TILES.padding}" y="${barY}" width="${trackWidth}" height="${BAR.height}" rx="${BAR.height / 2}" fill="${COLORS.track}"/>`,
-    `<rect x="${x + TILES.padding}" y="${barY}" width="${fillWidth}" height="${BAR.height}" rx="${BAR.height / 2}" fill="${metric.barFill}"/>`,
+    `<rect class="bar-fill" x="${x + TILES.padding}" y="${barY}" width="${fillWidth}" height="${BAR.height}" rx="${BAR.height / 2}" fill="${metric.barFill}" style="animation-delay:${220 + index * 110}ms"/>`,
     '</g>',
   ].join('');
 }
@@ -71,7 +76,7 @@ function renderLanguageAlloy(languages) {
   return [
     `<g ${fadeDelay(520)}>`,
     `<rect x="${ALLOY.x}" y="${ALLOY.y}" width="${ALLOY.width}" height="${ALLOY.height}" rx="${ALLOY.height / 2}" fill="${COLORS.track}"/>`,
-    `<g clip-path="url(#alloy-clip)">${bar}</g>`,
+    `<g clip-path="url(#alloy-clip)"><g class="bar-fill" style="animation-delay:560ms">${bar}</g></g>`,
     legend,
     '</g>',
   ].join('');
@@ -94,5 +99,11 @@ export function renderStats(profile) {
     METRICS.map((metric, index) => renderTile(metric, values[metric.key], index)).join(''),
     renderLanguageAlloy(profile.languages),
   ].join('');
-  return svgDocument({ width: CARD_WIDTH, height: HEIGHT, title: `${profile.displayName}'s GitHub telemetry`, body });
+  return svgDocument({
+    width: CARD_WIDTH,
+    height: HEIGHT,
+    title: `${profile.displayName}'s GitHub telemetry`,
+    body,
+    style: STATS_STYLE,
+  });
 }

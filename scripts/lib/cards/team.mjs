@@ -11,6 +11,11 @@ const COLUMNS = 3;
 const TILE_WIDTH = (CARD_WIDTH - MARGIN * 2 - GAP * (COLUMNS - 1)) / COLUMNS;
 const DESCRIPTION = { fontSize: 12, maxLines: 3, lineHeight: 17 };
 
+const TEAM_STYLE = `
+.badge-pulse{animation:badge-pulse 3.6s ease-in-out infinite}
+@keyframes badge-pulse{0%,100%{opacity:.72}50%{opacity:1}}
+`;
+
 function renderHeader(count) {
   const padded = String(count).padStart(2, '0');
   return [
@@ -29,10 +34,11 @@ function renderBadge(badge, highlight, x, y) {
   const fill = highlight ? COLORS.cosmicIce : COLORS.deep;
   const fillOpacity = highlight ? '.16' : '.9';
   const textColor = highlight ? COLORS.cosmicIce : COLORS.accentSoft;
-  return [
+  const content = [
     `<rect x="${x}" y="${y}" width="${width}" height="20" rx="10" fill="${fill}" fill-opacity="${fillOpacity}" stroke="${stroke}" stroke-opacity=".55"/>`,
     `<text class="mono" x="${x + 9}" y="${y + 13.5}" font-size="10" font-weight="700" fill="${textColor}">${escapeXml(badge)}</text>`,
   ].join('');
+  return highlight ? `<g class="badge-pulse">${content}</g>` : content;
 }
 
 function renderStackPills(stack, startX, y, maxRight) {
@@ -85,5 +91,11 @@ export function renderTeam(profile) {
     renderHeader(items.length),
     items.map(renderTile).join(''),
   ].join('');
-  return svgDocument({ width: CARD_WIDTH, height, title: `${profile.displayName}'s team and open source work`, body });
+  return svgDocument({
+    width: CARD_WIDTH,
+    height,
+    title: `${profile.displayName}'s team and open source work`,
+    body,
+    style: TEAM_STYLE,
+  });
 }
