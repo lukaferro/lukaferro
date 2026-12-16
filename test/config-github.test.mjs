@@ -15,19 +15,49 @@ const jsonResponse = (body, status = 200) => ({
 test('validateConfig normalizes optional fields', () => {
   const config = validateConfig({ username: 'lukaferro', displayName: 'Luca Ferro', projects: [{ repo: 'FitTracker' }] });
 
+  assert.equal(config.location, null);
   assert.equal(config.tagline, null);
   assert.deepEqual(config.projects, [{ repo: 'FitTracker', description: null }]);
+  assert.deepEqual(config.team, []);
   assert.deepEqual(config.links, []);
   assert.ok(Object.isFrozen(config));
 });
 
-test('validateConfig rejects missing username and unsafe repo names', () => {
+test('validateConfig accepts location and team items', () => {
+  const config = validateConfig({
+    username: 'lukaferro',
+    displayName: 'Luca Ferro',
+    location: 'Milano · IT',
+    projects: [],
+    team: [
+      {
+        name: 'Clay-Vue',
+        badge: '4 OPEN PRs',
+        description: 'Vue 3 UI kit.',
+        stack: ['Vue 3'],
+        url: 'https://github.com/Byloth/clay-vue',
+        highlight: true,
+      },
+    ],
+  });
+
+  assert.equal(config.location, 'Milano · IT');
+  assert.equal(config.team.length, 1);
+  assert.equal(config.team[0].highlight, true);
+});
+
+test('validateConfig rejects missing username, unsafe repo names, and invalid team items', () => {
   assert.throws(() => validateConfig({ displayName: 'x', projects: [] }), /username/);
   assert.throws(
     () => validateConfig({ username: 'a', displayName: 'x', projects: [{ repo: 'bad") { x }' }] }),
     /repo name/,
   );
   assert.throws(() => validateConfig({ username: 'a', displayName: 'x', projects: 'nope' }), /projects/);
+  assert.throws(() => validateConfig({ username: 'a', displayName: 'x', projects: [], team: 'nope' }), /team/);
+  assert.throws(
+    () => validateConfig({ username: 'a', displayName: 'x', projects: [], team: [{ name: 'X' }] }),
+    /team\[0\]/,
+  );
   assert.throws(
     () => validateConfig({ username: 'a', displayName: 'x', projects: [], links: [{ label: 'X' }] }),
     /links/,
@@ -54,6 +84,7 @@ test('shapeProfile builds the card model from GraphQL data', () => {
 
   assert.equal(profile.handle, 'lukaferro');
   assert.equal(profile.displayName, 'Luca Ferro');
+  assert.equal(profile.location, 'Milano · IT');
   assert.equal(profile.totalStars, 3);
   assert.equal(profile.repoCount, 3);
   assert.equal(profile.followers, 3);
@@ -62,6 +93,7 @@ test('shapeProfile builds the card model from GraphQL data', () => {
   assert.equal(profile.projects[0].description, null);
   assert.equal(profile.projects[1].description, 'Custom description');
   assert.equal(profile.projects[0].languages[0].name, 'TypeScript');
+  assert.equal(profile.team.length, 2);
   assert.ok(Object.isFrozen(profile));
 });
 

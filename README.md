@@ -2,22 +2,22 @@
   <a href="https://github.com/lukaferro"><img src="assets/hero.svg" width="100%" alt="Luca Ferro (@lukaferro)" /></a>
 </p>
 
-<h2>The city I built this year</h2>
+<h2>Cosmic Skyline</h2>
 
 <p align="center">
-  <img src="assets/city.svg" width="100%" alt="Contribution city: one monolith per day of the last year" />
+  <img src="assets/city.svg" width="100%" alt="Cosmic skyline: one monolith per day of the last year" />
 </p>
 
 <p align="center"><sub>Every monolith is a day; taller and brighter means more contributions.</sub></p>
 
 <p align="center">
-  <img src="assets/stats.svg" width="100%" alt="Cosmic signal: stars, contributions, repos and followers" />
+  <img src="assets/stats.svg" width="100%" alt="Cosmic telemetry: contributions, active days, peak day, repos and stack" />
 </p>
 
-<h2>Landmarks</h2>
+<h2>Selected Builds</h2>
 
 <p align="center">
-  <img src="assets/projects.svg" width="100%" alt="Selected projects" />
+  <img src="assets/projects.svg" width="100%" alt="Selected personal projects" />
 </p>
 
 <p align="center">
@@ -31,13 +31,24 @@
 
 <h2>Team &amp; Open Source</h2>
 
-| Project | Description | Stack |
-|---|---|---|
-| [**PokeZone**](https://github.com/LucaMimmo05/pokezone) | Pokémon stats explorer with comparison cards and radar/bar charts via PokéAPI | Angular · ApexCharts |
-| [**TaskFlow**](https://github.com/LucaMimmo05/taskflow-fe) | Full-stack team task management with JWT authentication | Angular · Quarkus (Java) · MongoDB |
-| [**Clay-Vue**](https://github.com/Byloth/clay-vue) | Vue 3 claymorphism components built during ITS internship; 4 PRs awaiting merge: [Tabs](https://github.com/Byloth/clay-vue/pull/15), [Accordion](https://github.com/Byloth/clay-vue/pull/10), [Toast](https://github.com/Byloth/clay-vue/pull/7), [Alert](https://github.com/Byloth/clay-vue/pull/6) | Vue 3 · TypeScript |
+<p align="center">
+  <img src="assets/team.svg" width="100%" alt="Team and Open Source collaborations" />
+</p>
 
-<h2>Visit</h2>
+<p align="center">
+  <sub>
+    <a href="https://github.com/LucaMimmo05/pokezone">PokeZone</a> ·
+    <a href="https://github.com/LucaMimmo05/taskflow-fe">TaskFlow</a> ·
+    <a href="https://github.com/Byloth/clay-vue">Clay-Vue</a>
+    (PRs:
+    <a href="https://github.com/Byloth/clay-vue/pull/15">Tabs</a>,
+    <a href="https://github.com/Byloth/clay-vue/pull/10">Accordion</a>,
+    <a href="https://github.com/Byloth/clay-vue/pull/7">Toast</a>,
+    <a href="https://github.com/Byloth/clay-vue/pull/6">Alert</a>)
+  </sub>
+</p>
+
+<h2>Connect</h2>
 
 <p align="center">
   <a href="https://github.com/lukaferro"><img src="assets/social.svg" width="100%" alt="Find Luca Ferro online" /></a>

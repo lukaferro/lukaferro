@@ -1,6 +1,7 @@
 {
   "username": "lukaferro",
   "displayName": "Luca Ferro",
+  "location": "Milano · IT",
   "tagline": "Italian web dev · Building apps I use daily.",
   "projects": [
     {
@@ -18,6 +19,30 @@
     {
       "repo": "Code-Gym",
       "description": "Interactive coding workouts and programming challenges in TypeScript."
+    }
+  ],
+  "team": [
+    {
+      "name": "PokeZone",
+      "badge": "TEAM PROJECT",
+      "description": "Pokémon stats explorer with comparison cards and radar/bar charts via PokéAPI.",
+      "stack": ["Angular", "ApexCharts"],
+      "url": "https://github.com/LucaMimmo05/pokezone"
+    },
+    {
+      "name": "TaskFlow",
+      "badge": "TEAM PROJECT",
+      "description": "Full-stack team task management platform with JWT authentication.",
+      "stack": ["Angular", "Quarkus", "MongoDB"],
+      "url": "https://github.com/LucaMimmo05/taskflow-fe"
+    },
+    {
+      "name": "Clay-Vue",
+      "badge": "4 OPEN PRs",
+      "highlight": true,
+      "description": "Vue 3 claymorphism UI kit: Tabs, Accordion, Toast & Alert PRs.",
+      "stack": ["Vue 3", "TypeScript"],
+      "url": "https://github.com/Byloth/clay-vue"
     }
   ],
   "links": [

@@ -119,6 +119,7 @@ export function shapeProfile(data, config, avatarDataUri) {
   return deepFreeze({
     handle: config.username,
     displayName: config.displayName,
+    location: config.location ?? null,
     tagline: config.tagline ?? defaultTagline,
     avatarDataUri,
     followers: user.followers.totalCount,
@@ -127,6 +128,7 @@ export function shapeProfile(data, config, avatarDataUri) {
     languages,
     calendar: summarizeCalendar(user.contributionsCollection.contributionCalendar),
     projects,
+    team: config.team ?? [],
     links: config.links.length > 0 ? config.links : defaultLinks(config),
   });
 }

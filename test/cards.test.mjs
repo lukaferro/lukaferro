@@ -5,6 +5,7 @@ import { renderHero } from '../scripts/lib/cards/hero.mjs';
 import { renderCity } from '../scripts/lib/cards/city.mjs';
 import { renderStats } from '../scripts/lib/cards/stats.mjs';
 import { renderProjects } from '../scripts/lib/cards/projects.mjs';
+import { renderTeam } from '../scripts/lib/cards/team.mjs';
 import { renderSocial } from '../scripts/lib/cards/social.mjs';
 import { CONFIG, GRAPHQL_DATA } from './fixtures.mjs';
 
@@ -21,16 +22,18 @@ test('hasDuplicateAttribute catches repeated attributes on one tag', () => {
   assert.equal(hasDuplicateAttribute('<g class="a" style="b"><rect class="c"/></g>'), false);
 });
 
-test('hero shows avatar, handle, name, tagline, languages and stars', () => {
+test('hero shows avatar, handle, location, name, tagline, languages and contributions medallion', () => {
   const svg = renderHero(PROFILE);
 
   assert.ok(isSvg(svg));
   assert.match(svg, /data:image\/png;base64,AAA/);
-  assert.match(svg, /@lukaferro/);
+  assert.match(svg, /@lukaferro · Milano · IT/);
   assert.match(svg, />Luca Ferro</);
   assert.match(svg, /Building with HTML on GitHub\./);
   assert.match(svg, />CSS</);
-  assert.match(svg, /TOTAL STARS/);
+  assert.match(svg, /CONTRIBUTIONS/);
+  assert.match(svg, /3 active days/);
+  assert.doesNotMatch(svg, /TOTAL STARS/);
 });
 
 test('hero falls back to an initial when there is no avatar', () => {
@@ -40,39 +43,45 @@ test('hero falls back to an initial when there is no avatar', () => {
   assert.match(svg, />L</);
 });
 
-test('city shows the headline numbers and one building per day', () => {
+test('city shows cosmic skyline, headline numbers, legend and one building per day', () => {
   const svg = renderCity(PROFILE);
 
   assert.ok(isSvg(svg));
-  assert.match(svg, /CONTRIBUTION CITY/);
+  assert.match(svg, /COSMIC SKYLINE/);
   assert.match(svg, />15</);
   assert.match(svg, /3 active days/);
   assert.match(svg, /Busiest day: 10/);
+  assert.match(svg, />Less</);
+  assert.match(svg, />More</);
   assert.equal((svg.match(/<polygon/g) ?? []).length, 5 * 3);
 });
 
-test('stats shows the four metrics', () => {
+test('stats shows the four telemetry metrics and language alloy breakdown', () => {
   const svg = renderStats(PROFILE);
 
   assert.ok(isSvg(svg));
-  assert.match(svg, />Cosmic Signal</);
-  for (const label of ['Stars', 'Contributions', 'Repos', 'Followers']) {
+  assert.match(svg, />Cosmic Telemetry</);
+  for (const label of ['Contributions', 'Active Days', 'Peak Day', 'Original Repos']) {
     assert.match(svg, new RegExp(`>${label}<`));
   }
   assert.match(svg, />15</);
+  assert.match(svg, />HTML 60%</);
 });
 
-test('projects lists every configured repo with fallbacks', () => {
+test('projects lists selected builds and omits zero star counts', () => {
   const svg = renderProjects(PROFILE);
 
   assert.ok(isSvg(svg));
-  assert.match(svg, /2 projects/);
+  assert.match(svg, /SELECTED BUILDS/);
+  assert.match(svg, /02 REPOS/);
   assert.match(svg, /FitTracker/);
   assert.match(svg, /No description provided\./);
   assert.match(svg, /Custom description/);
   assert.match(svg, />66%</);
   assert.match(svg, /updated 2026-10-01/);
   assert.match(svg, /updated n\/a/);
+  assert.match(svg, /★<\/tspan> 2/);
+  assert.doesNotMatch(svg, /★<\/tspan> 0/);
 });
 
 test('projects escapes user-provided text', () => {
@@ -84,10 +93,29 @@ test('projects escapes user-provided text', () => {
   assert.doesNotMatch(renderProjects(profile), /<script>/);
 });
 
-test('social renders one button per link', () => {
+test('team renders collaboration cards, badges, stack pills and escapes untrusted text', () => {
+  const svg = renderTeam(PROFILE);
+
+  assert.ok(isSvg(svg));
+  assert.match(svg, /TEAM &amp; OPEN SOURCE/);
+  assert.match(svg, /02 PROJECTS/);
+  assert.match(svg, />PokeZone</);
+  assert.match(svg, />Clay-Vue</);
+  assert.match(svg, />4 OPEN PRs</);
+  assert.match(svg, />ApexCharts</);
+
+  const escaped = renderTeam({
+    ...PROFILE,
+    team: [{ ...PROFILE.team[0], description: '<script>alert(1)</script>' }],
+  });
+  assert.doesNotMatch(escaped, /<script>/);
+});
+
+test('social renders header and one button per link', () => {
   const svg = renderSocial(PROFILE);
 
   assert.ok(isSvg(svg));
+  assert.match(svg, /SIGNAL \/\/ OPEN TO COLLABORATE/);
   assert.match(svg, />GitHub</);
   assert.match(svg, />@lukaferro</);
   assert.match(svg, />Portfolio</);

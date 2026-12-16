@@ -1,10 +1,29 @@
 export const CONFIG = Object.freeze({
   username: 'lukaferro',
   displayName: 'Luca Ferro',
+  location: 'Milano · IT',
   tagline: null,
   projects: Object.freeze([
     Object.freeze({ repo: 'FitTracker', description: null }),
     Object.freeze({ repo: 'Docs', description: 'Custom description' }),
+  ]),
+  team: Object.freeze([
+    Object.freeze({
+      name: 'PokeZone',
+      badge: 'TEAM PROJECT',
+      description: 'Pokémon stats explorer with radar charts.',
+      stack: Object.freeze(['Angular', 'ApexCharts']),
+      url: 'https://github.com/LucaMimmo05/pokezone',
+      highlight: false,
+    }),
+    Object.freeze({
+      name: 'Clay-Vue',
+      badge: '4 OPEN PRs',
+      description: 'Vue 3 claymorphism components.',
+      stack: Object.freeze(['Vue 3', 'TypeScript']),
+      url: 'https://github.com/Byloth/clay-vue',
+      highlight: true,
+    }),
   ]),
   links: Object.freeze([
     Object.freeze({ label: 'GitHub', handle: '@lukaferro', url: 'https://github.com/lukaferro' }),

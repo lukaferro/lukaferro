@@ -6,6 +6,7 @@ import { renderHero } from './lib/cards/hero.mjs';
 import { renderCity } from './lib/cards/city.mjs';
 import { renderStats } from './lib/cards/stats.mjs';
 import { renderProjects } from './lib/cards/projects.mjs';
+import { renderTeam } from './lib/cards/team.mjs';
 import { renderSocial } from './lib/cards/social.mjs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -16,6 +17,7 @@ const CARDS = {
   city: renderCity,
   stats: renderStats,
   projects: renderProjects,
+  team: renderTeam,
   social: renderSocial,
 };
 

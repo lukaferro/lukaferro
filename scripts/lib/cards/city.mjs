@@ -24,16 +24,30 @@ function renderWeek(counts, week, busiestDay) {
   return `<g class="week" style="animation-delay:${week * WEEK_DELAY_MS}ms">${buildings}</g>`;
 }
 
+function renderLegend() {
+  const y = HEIGHT - 84;
+  const squares = CITY_LEVEL_COLORS
+    .map((color, index) => `<rect x="${TEXT_X + 34 + index * 14}" y="${y}" width="10" height="10" rx="2" fill="${color}"/>`)
+    .join('');
+  return [
+    `<text class="mono" x="${TEXT_X}" y="${y + 9}" font-size="11" fill="${COLORS.muted}">Less</text>`,
+    squares,
+    `<text class="mono" x="${TEXT_X + 108}" y="${y + 9}" font-size="11" fill="${COLORS.muted}">More</text>`,
+  ].join('');
+}
+
 function renderSummary(profile) {
   const { total, activeDays, busiestDay } = profile.calendar;
   return [
     `<g ${fadeDelay(0)}>`,
-    `<text class="mono" x="${TEXT_X}" y="62" font-size="13" font-weight="700" letter-spacing="3" fill="${COLORS.accent}">CONTRIBUTION CITY</text>`,
+    `<text class="mono" x="${TEXT_X}" y="62" font-size="13" font-weight="700" letter-spacing="3" fill="${COLORS.accent}">COSMIC SKYLINE</text>`,
     `<text x="${TEXT_X}" y="110" font-size="42" font-weight="800" fill="url(#chrome-text)">${formatCompact(total)}</text>`,
     `<text x="${TEXT_X}" y="136" font-size="15" font-weight="600" fill="${COLORS.chromeMid}">contributions in the last year</text>`,
-    `<text x="${TEXT_X}" y="176" font-size="14" font-weight="600" fill="${COLORS.accentSoft}">${formatNumber(activeDays)} active days</text>`,
-    `<text x="${TEXT_X}" y="200" font-size="14" font-weight="600" fill="${COLORS.accentSoft}">Busiest day: ${formatNumber(busiestDay)}</text>`,
-    `<text class="mono" x="${TEXT_X}" y="${HEIGHT - 44}" font-size="13" fill="${COLORS.muted}">@${escapeXml(profile.handle)}</text>`,
+    `<line x1="${TEXT_X}" y1="154" x2="${TEXT_X + 170}" y2="154" stroke="url(#chrome-stroke)" stroke-opacity=".45"/>`,
+    `<text x="${TEXT_X}" y="178" font-size="14" font-weight="600" fill="${COLORS.accentSoft}">${formatNumber(activeDays)} active days</text>`,
+    `<text x="${TEXT_X}" y="202" font-size="14" font-weight="600" fill="${COLORS.accentSoft}">Busiest day: ${formatNumber(busiestDay)}</text>`,
+    renderLegend(),
+    `<text class="mono" x="${TEXT_X}" y="${HEIGHT - 40}" font-size="13" fill="${COLORS.muted}">@${escapeXml(profile.handle)}</text>`,
     '</g>',
   ].join('');
 }
@@ -48,7 +62,7 @@ export function renderCity(profile) {
   return svgDocument({
     width: CARD_WIDTH,
     height: HEIGHT,
-    title: `${profile.displayName}'s contribution city`,
+    title: `${profile.displayName}'s cosmic skyline`,
     body,
     style: CITY_STYLE,
   });
