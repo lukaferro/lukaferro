@@ -46,6 +46,22 @@
     <path d="M1068 132 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" opacity=".85"/>
     <path d="M128 176 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4z" opacity=".7"/>
   </g>
+
+  <!-- liquid chrome ribbons / light trails -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 250 C220 150 360 320 640 220 C880 135 1020 210 1240 120" stroke="url(#chrome)" stroke-width="16" opacity=".22"/>
+    <path d="M-40 250 C220 150 360 320 640 220 C880 135 1020 210 1240 120" stroke="#ffffff" stroke-width="3" opacity=".85" filter="url(#softGlow)"/>
+    <path d="M-40 286 C260 200 430 350 720 258 C940 188 1060 240 1240 176" stroke="url(#silverLine)" stroke-width="5" opacity=".55"/>
+    <path d="M80 330 C360 250 620 360 900 280 C1040 240 1140 262 1240 232" stroke="#dadce0" stroke-width="2" opacity=".5"/>
+    <path d="M-20 120 C300 40 560 150 860 70 C1010 32 1120 58 1240 30" stroke="url(#silverLine)" stroke-width="2.5" opacity=".45"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="90" cy="52" r="1.4" opacity=".9"/><circle cx="240" cy="36" r="1.1" opacity=".7"/>
+    <circle cx="430" cy="58" r="1.3" opacity=".8"/><circle cx="760" cy="42" r="1.2" opacity=".75"/>
+    <circle cx="980" cy="36" r="1.5" opacity=".9"/><circle cx="1140" cy="64" r="1.1" opacity=".7"/>
+    <circle cx="70" cy="210" r="1.2" opacity=".6"/><circle cx="1130" cy="220" r="1.3" opacity=".65"/>
+  </g>
+  <ellipse cx="600" cy="176" rx="430" ry="86" fill="url(#glow)" opacity=".8"/>
   <text x="600" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="7" fill="#bdc1c6">WEB DEVELOPER</text>
   <text x="600" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="3" fill="url(#chrome)" filter="url(#softGlow)">LUCA FERRO</text>
   <rect x="410" y="202" width="380" height="3" rx="2" fill="url(#silverLine)"/>
