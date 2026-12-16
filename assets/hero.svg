@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="280" viewBox="0 0 1000 280" role="img" aria-label="Luca Ferro - Web Developer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="0.55" stop-color="#111a33"/>
+      <stop offset="1" stop-color="#1b1030"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="280" rx="24" fill="url(#bg)"/>
+  <g fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="1.5">
+    <path d="M640 40 L820 40 L880 110 L820 240 L640 240 L580 110 Z"/>
+    <path d="M690 80 L790 80 L830 130 L790 205 L690 205 L650 130 Z"/>
+    <circle cx="740" cy="140" r="34"/>
+  </g>
+  <g fill="#e879f9" fill-opacity="0.85">
+    <circle cx="640" cy="40" r="5"/><circle cx="880" cy="110" r="5"/>
+    <circle cx="640" cy="240" r="5"/><circle cx="740" cy="140" r="6"/>
+  </g>
+  <text x="64" y="86" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="6" fill="#22d3ee">CIAO, SONO</text>
+  <text x="60" y="152" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#f8fafc">Luca Ferro</text>
+  <rect x="64" y="176" width="300" height="6" rx="3" fill="url(#accent)"/>
+  <text x="64" y="222" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" fill="#cbd5e1">Web Developer · Angular · Next.js · TypeScript</text>
+  <text x="64" y="252" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19" fill="#94a3b8">Costruisco app che uso davvero: fitness, manga, codice.</text>
+</svg>
