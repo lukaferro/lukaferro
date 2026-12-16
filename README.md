@@ -21,6 +21,13 @@ tracking to a manga reading platform — idea to deploy, with tests, CI and docs
 | [**F1**](https://github.com/lukaferro/F1) | Dashboard Formula 1 "Pit Wall": Gran Premi, circuiti, piloti, scuderie, classifiche e simulatore, con modalità offline e installabile come app | Angular · PrimeNG · TypeScript |
 | [**portfolio**](https://github.com/lukaferro/portfolio) | Il mio portfolio personale | TypeScript |
 
+## Progetti di gruppo
+
+| Progetto | Cosa fa | Stack |
+|---|---|---|
+| [**PokeZone**](https://github.com/LucaMimmo05/pokezone) | Esplorazione dati Pokémon con schede, confronto statistiche e grafici radar/barre da PokéAPI | Angular · ApexCharts |
+| [**TaskFlow**](https://github.com/LucaMimmo05/taskflow-fe) | Task management full-stack per team, frontend e backend separati, auth JWT | Angular · Quarkus (Java) · MongoDB |
+
 ## Stack
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
