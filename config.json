@@ -1,0 +1,35 @@
+{
+  "username": "lukaferro",
+  "displayName": "Luca Ferro",
+  "tagline": "Italian web dev · Building apps I use daily.",
+  "projects": [
+    {
+      "repo": "FitTracker",
+      "description": "Offline-first fitness app with AI workout import, rest timer & RPG stats."
+    },
+    {
+      "repo": "manga",
+      "description": "Web manga reading platform with ISR built with Next.js & TypeScript."
+    },
+    {
+      "repo": "F1",
+      "description": "Formula 1 Pit Wall PWA: GPs, circuits, standings & race simulator."
+    },
+    {
+      "repo": "Code-Gym",
+      "description": "Interactive coding workouts and programming challenges in TypeScript."
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "handle": "@lukaferro",
+      "url": "https://github.com/lukaferro"
+    },
+    {
+      "label": "Portfolio",
+      "handle": "Web Portfolio",
+      "url": "https://portfolio-five-sand-51.vercel.app/"
+    }
+  ]
+}
