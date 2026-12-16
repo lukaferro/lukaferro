@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" width="100%" alt="Luca Ferro — Web Developer" />
+  <img src="assets/hero-silver.svg" width="100%" alt="Luca Ferro — Web Developer" />
 </p>
 
 ---

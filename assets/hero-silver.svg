@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Luca Ferro — Web Developer">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050505"/><stop offset=".45" stop-color="#17181a"/>
+      <stop offset=".72" stop-color="#2b2d30"/><stop offset="1" stop-color="#080809"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#e8eaed"/>
+      <stop offset=".48" stop-color="#9aa0a6"/><stop offset=".55" stop-color="#f8f9fa"/>
+      <stop offset=".78" stop-color="#6f7479"/><stop offset="1" stop-color="#d7dade"/>
+    </linearGradient>
+    <linearGradient id="silverLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3c4043" stop-opacity="0"/><stop offset=".25" stop-color="#bdc1c6"/>
+      <stop offset=".5" stop-color="#ffffff"/><stop offset=".75" stop-color="#80868b"/>
+      <stop offset="1" stop-color="#3c4043" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".55" stop-color="#dadce0" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" fill="none" stroke="#ffffff" stroke-opacity=".045"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="28" fill="url(#grid)"/>
+  <ellipse cx="600" cy="118" rx="520" ry="150" fill="url(#glow)"/>
+  <path d="M-80 292 C240 210 420 340 720 258 C930 202 1080 246 1280 190 L1280 360 L-80 360 Z" fill="#ffffff" opacity=".035"/>
+  <path d="M-80 318 C260 244 470 356 760 282 C960 232 1090 268 1280 224" fill="none" stroke="url(#silverLine)" stroke-width="2"/>
+  <rect x="1" y="1" width="1198" height="358" rx="27" fill="none" stroke="#e8eaed" stroke-opacity=".28"/>
+  <rect x="18" y="18" width="1164" height="324" rx="20" fill="none" stroke="#ffffff" stroke-opacity=".07"/>
+  <g opacity=".55">
+    <polygon points="92,66 150,52 126,96 78,104" fill="url(#chrome)" opacity=".16"/>
+    <polygon points="1038,54 1118,76 1084,118 1018,96" fill="url(#chrome)" opacity=".14"/>
+    <polygon points="966,252 1036,238 1012,282 948,286" fill="url(#chrome)" opacity=".10"/>
+    <polygon points="154,248 214,262 188,300 136,288" fill="url(#chrome)" opacity=".10"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="178" cy="88" r="2.2" opacity=".9"/><circle cx="1024" cy="92" r="2" opacity=".8"/>
+    <circle cx="918" cy="150" r="1.6" opacity=".65"/><circle cx="286" cy="142" r="1.6" opacity=".6"/>
+    <path d="M1068 132 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z" opacity=".85"/>
+    <path d="M128 176 l2.4 7 7 2.4 -7 2.4 -2.4 7 -2.4 -7 -7 -2.4 7 -2.4z" opacity=".7"/>
+  </g>
+
+
+  <!-- deep space: silver nebulae + starfield -->
+  <g>
+    <ellipse cx="210" cy="86" rx="280" ry="92" fill="url(#glow)" opacity=".55"/>
+    <ellipse cx="1010" cy="262" rx="320" ry="105" fill="url(#glow)" opacity=".45"/>
+    <ellipse cx="880" cy="70" rx="210" ry="70" fill="#dadce0" opacity=".06"/>
+    <ellipse cx="300" cy="292" rx="240" ry="78" fill="#ffffff" opacity=".05"/>
+    <path d="M60 130 C300 60 520 150 760 84 C940 36 1080 70 1180 44 L1180 110 C980 150 820 110 620 150 C420 190 220 170 60 196 Z" fill="#e8eaed" opacity=".045"/>
+  </g>
+  <g fill="#ffffff"><circle cx="238" cy="22" r="1.1" opacity="0.5"/><circle cx="467" cy="81" r="0.7" opacity="0.35"/><circle cx="874" cy="26" r="0.7" opacity="0.35"/><circle cx="457" cy="129" r="1.8" opacity="0.35"/><circle cx="1159" cy="111" r="1.8" opacity="0.9"/><circle cx="461" cy="239" r="1.8" opacity="0.7"/><circle cx="23" cy="91" r="1.4" opacity="0.7"/><circle cx="579" cy="89" r="0.9" opacity="0.7"/><circle cx="219" cy="57" r="1.4" opacity="0.35"/><circle cx="745" cy="186" r="1.8" opacity="0.7"/><circle cx="98" cy="245" r="1.8" opacity="0.35"/><circle cx="785" cy="50" r="1.8" opacity="0.7"/><circle cx="750" cy="305" r="0.9" opacity="0.35"/><circle cx="103" cy="348" r="0.9" opacity="0.7"/><circle cx="173" cy="129" r="0.7" opacity="0.9"/><circle cx="579" cy="242" r="1.1" opacity="0.5"/><circle cx="768" cy="191" r="0.9" opacity="0.7"/><circle cx="156" cy="321" r="0.9" opacity="0.5"/><circle cx="344" cy="246" r="1.4" opacity="0.7"/><circle cx="1150" cy="122" r="1.1" opacity="0.35"/><circle cx="479" cy="26" r="1.1" opacity="0.9"/><circle cx="558" cy="43" r="0.9" opacity="0.7"/><circle cx="445" cy="345" r="1.4" opacity="0.9"/><circle cx="949" cy="83" r="1.1" opacity="0.5"/><circle cx="515" cy="297" r="1.8" opacity="0.7"/><circle cx="887" cy="308" r="1.4" opacity="0.7"/><circle cx="459" cy="80" r="1.8" opacity="0.9"/><circle cx="196" cy="34" r="0.7" opacity="0.5"/><circle cx="337" cy="226" r="1.8" opacity="0.35"/><circle cx="798" cy="205" r="1.8" opacity="0.9"/><circle cx="1093" cy="138" r="1.8" opacity="0.35"/><circle cx="244" cy="284" r="1.1" opacity="0.7"/><circle cx="238" cy="160" r="1.4" opacity="0.5"/><circle cx="939" cy="11" r="1.1" opacity="0.5"/><circle cx="1049" cy="64" r="1.1" opacity="0.5"/><circle cx="323" cy="201" r="0.9" opacity="0.35"/><circle cx="673" cy="260" r="0.7" opacity="0.35"/><circle cx="753" cy="167" r="0.9" opacity="0.35"/><circle cx="503" cy="300" r="0.7" opacity="0.35"/><circle cx="1005" cy="45" r="1.8" opacity="0.5"/><circle cx="272" cy="347" r="1.4" opacity="0.5"/><circle cx="552" cy="280" r="1.8" opacity="0.9"/><circle cx="443" cy="286" r="0.9" opacity="0.7"/><circle cx="827" cy="342" r="1.1" opacity="0.9"/><circle cx="1069" cy="241" r="0.7" opacity="0.5"/><circle cx="470" cy="42" r="1.1" opacity="0.35"/><circle cx="1144" cy="127" r="1.8" opacity="0.5"/><circle cx="24" cy="46" r="0.7" opacity="0.5"/><circle cx="148" cy="26" r="1.1" opacity="0.35"/><circle cx="1062" cy="131" r="1.1" opacity="0.9"/><circle cx="448" cy="286" r="0.9" opacity="0.9"/><circle cx="507" cy="252" r="1.4" opacity="0.5"/><circle cx="203" cy="59" r="1.4" opacity="0.7"/><circle cx="877" cy="220" r="1.4" opacity="0.35"/><circle cx="211" cy="41" r="1.4" opacity="0.7"/><circle cx="233" cy="137" r="0.9" opacity="0.5"/><circle cx="1108" cy="239" r="0.9" opacity="0.9"/><circle cx="385" cy="152" r="1.4" opacity="0.5"/><circle cx="164" cy="236" r="1.8" opacity="0.35"/><circle cx="113" cy="343" r="1.8" opacity="0.35"/><circle cx="201" cy="131" r="0.9" opacity="0.9"/><circle cx="1004" cy="256" r="0.9" opacity="0.9"/><circle cx="130" cy="94" r="1.4" opacity="0.35"/><circle cx="809" cy="145" r="1.4" opacity="0.7"/><circle cx="876" cy="294" r="1.4" opacity="0.5"/><circle cx="398" cy="161" r="0.9" opacity="0.35"/><circle cx="1120" cy="41" r="1.1" opacity="0.35"/><circle cx="112" cy="309" r="1.4" opacity="0.5"/><circle cx="126" cy="270" r="0.7" opacity="0.5"/><circle cx="150" cy="314" r="0.7" opacity="0.5"/><circle cx="836" cy="71" r="1.8" opacity="0.5"/><circle cx="91" cy="327" r="0.7" opacity="0.9"/><circle cx="1167" cy="277" r="1.1" opacity="0.7"/><circle cx="428" cy="170" r="0.9" opacity="0.7"/><circle cx="820" cy="77" r="1.1" opacity="0.9"/><circle cx="657" cy="47" r="0.7" opacity="0.9"/><circle cx="1163" cy="61" r="0.7" opacity="0.5"/><circle cx="1046" cy="145" r="0.9" opacity="0.7"/><circle cx="150" cy="135" r="1.1" opacity="0.7"/><circle cx="333" cy="234" r="1.8" opacity="0.7"/><circle cx="1093" cy="14" r="1.8" opacity="0.7"/><circle cx="222" cy="78" r="1.1" opacity="0.35"/><circle cx="229" cy="293" r="0.9" opacity="0.7"/><circle cx="587" cy="319" r="0.9" opacity="0.7"/><circle cx="426" cy="334" r="1.1" opacity="0.9"/><circle cx="524" cy="36" r="0.7" opacity="0.9"/><circle cx="576" cy="32" r="0.7" opacity="0.7"/><circle cx="277" cy="336" r="1.1" opacity="0.5"/><circle cx="914" cy="292" r="1.4" opacity="0.35"/><circle cx="239" cy="48" r="0.9" opacity="0.35"/><circle cx="766" cy="308" r="1.8" opacity="0.5"/><circle cx="890" cy="75" r="0.7" opacity="0.7"/><circle cx="756" cy="30" r="1.1" opacity="0.5"/><circle cx="521" cy="62" r="1.1" opacity="0.9"/><circle cx="326" cy="131" r="0.9" opacity="0.5"/><circle cx="854" cy="22" r="0.9" opacity="0.7"/><circle cx="853" cy="137" r="1.1" opacity="0.5"/><circle cx="231" cy="205" r="0.7" opacity="0.9"/><circle cx="465" cy="112" r="1.4" opacity="0.7"/><circle cx="635" cy="126" r="0.9" opacity="0.35"/><circle cx="405" cy="214" r="1.1" opacity="0.7"/><circle cx="152" cy="152" r="1.1" opacity="0.9"/><circle cx="1108" cy="179" r="0.7" opacity="0.35"/><circle cx="544" cy="101" r="1.8" opacity="0.7"/><circle cx="88" cy="65" r="1.8" opacity="0.9"/><circle cx="717" cy="170" r="1.4" opacity="0.35"/><circle cx="798" cy="305" r="0.9" opacity="0.7"/><circle cx="100" cy="233" r="0.7" opacity="0.5"/><circle cx="755" cy="230" r="0.7" opacity="0.7"/><circle cx="652" cy="349" r="0.7" opacity="0.7"/><circle cx="1048" cy="168" r="1.4" opacity="0.7"/><circle cx="834" cy="161" r="1.8" opacity="0.5"/><circle cx="402" cy="225" r="1.4" opacity="0.5"/><circle cx="1175" cy="164" r="1.4" opacity="0.35"/><circle cx="632" cy="156" r="0.9" opacity="0.9"/><circle cx="669" cy="248" r="1.4" opacity="0.9"/><circle cx="447" cy="271" r="1.4" opacity="0.5"/><circle cx="183" cy="155" r="1.8" opacity="0.7"/><circle cx="201" cy="130" r="1.1" opacity="0.5"/><circle cx="417" cy="85" r="0.7" opacity="0.35"/><circle cx="511" cy="253" r="1.8" opacity="0.35"/><circle cx="942" cy="222" r="1.8" opacity="0.5"/><circle cx="796" cy="263" r="1.4" opacity="0.5"/><circle cx="312" cy="345" r="0.7" opacity="0.35"/><circle cx="880" cy="122" r="0.9" opacity="0.9"/><circle cx="112" cy="295" r="0.9" opacity="0.35"/><circle cx="944" cy="78" r="1.4" opacity="0.7"/><circle cx="916" cy="323" r="1.8" opacity="0.9"/><circle cx="1132" cy="238" r="0.9" opacity="0.9"/><circle cx="931" cy="142" r="0.9" opacity="0.7"/><circle cx="1077" cy="258" r="0.9" opacity="0.7"/><circle cx="910" cy="49" r="1.1" opacity="0.5"/><circle cx="566" cy="181" r="1.1" opacity="0.35"/><circle cx="293" cy="87" r="0.9" opacity="0.9"/><circle cx="322" cy="119" r="0.7" opacity="0.9"/><circle cx="844" cy="179" r="1.8" opacity="0.9"/><circle cx="861" cy="41" r="0.9" opacity="0.9"/><circle cx="807" cy="309" r="0.7" opacity="0.9"/><circle cx="986" cy="13" r="1.1" opacity="0.7"/><circle cx="808" cy="224" r="1.8" opacity="0.5"/></g>
+  <!-- liquid chrome ribbons / light trails -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 250 C220 150 360 320 640 220 C880 135 1020 210 1240 120" stroke="url(#chrome)" stroke-width="16" opacity=".22"/>
+    <path d="M-40 250 C220 150 360 320 640 220 C880 135 1020 210 1240 120" stroke="#ffffff" stroke-width="3" opacity=".85" filter="url(#softGlow)"/>
+    <path d="M-40 286 C260 200 430 350 720 258 C940 188 1060 240 1240 176" stroke="url(#silverLine)" stroke-width="5" opacity=".55"/>
+    <path d="M80 330 C360 250 620 360 900 280 C1040 240 1140 262 1240 232" stroke="#dadce0" stroke-width="2" opacity=".5"/>
+    <path d="M-20 120 C300 40 560 150 860 70 C1010 32 1120 58 1240 30" stroke="url(#silverLine)" stroke-width="2.5" opacity=".45"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="90" cy="52" r="1.4" opacity=".9"/><circle cx="240" cy="36" r="1.1" opacity=".7"/>
+    <circle cx="430" cy="58" r="1.3" opacity=".8"/><circle cx="760" cy="42" r="1.2" opacity=".75"/>
+    <circle cx="980" cy="36" r="1.5" opacity=".9"/><circle cx="1140" cy="64" r="1.1" opacity=".7"/>
+    <circle cx="70" cy="210" r="1.2" opacity=".6"/><circle cx="1130" cy="220" r="1.3" opacity=".65"/>
+  </g>
+  <ellipse cx="600" cy="176" rx="430" ry="86" fill="url(#glow)" opacity=".8"/>
+  <text x="600" y="92" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="7" fill="#bdc1c6">WEB DEVELOPER</text>
+  <text x="600" y="176" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="82" font-weight="800" letter-spacing="3" fill="url(#chrome)" filter="url(#softGlow)">LUCA FERRO</text>
+  <rect x="410" y="202" width="380" height="3" rx="2" fill="url(#silverLine)"/>
+  <text x="600" y="242" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#e8eaed">Costruisco app che uso davvero, dall'idea al deploy.</text>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="600" fill="#202124">
+    <rect x="322" y="272" width="128" height="34" rx="17" fill="url(#chrome)"/><text x="386" y="295" text-anchor="middle">Angular</text>
+    <rect x="466" y="272" width="128" height="34" rx="17" fill="url(#chrome)"/><text x="530" y="295" text-anchor="middle">Next.js</text>
+    <rect x="610" y="272" width="148" height="34" rx="17" fill="url(#chrome)"/><text x="684" y="295" text-anchor="middle">TypeScript</text>
+    <rect x="774" y="272" width="128" height="34" rx="17" fill="url(#chrome)"/><text x="838" y="295" text-anchor="middle">Supabase</text>
+  </g>
+</svg>
