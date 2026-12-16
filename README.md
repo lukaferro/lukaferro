@@ -27,6 +27,7 @@ tracking to a manga reading platform — idea to deploy, with tests, CI and docs
 |---|---|---|
 | [**PokeZone**](https://github.com/LucaMimmo05/pokezone) | Esplorazione dati Pokémon con schede, confronto statistiche e grafici radar/barre da PokéAPI | Angular · ApexCharts |
 | [**TaskFlow**](https://github.com/LucaMimmo05/taskflow-fe) | Task management full-stack per team, frontend e backend separati, auth JWT | Angular · Quarkus (Java) · MongoDB |
+| [**Clay-Vue**](https://github.com/Byloth/clay-vue) | Libreria di componenti Vue 3 in stile claymorphism. Ho 4 PR aperte in attesa di review del maintainer: [Tabs](https://github.com/Byloth/clay-vue/pull/15), [Accordion](https://github.com/Byloth/clay-vue/pull/10), [Toast](https://github.com/Byloth/clay-vue/pull/7) e [Alert](https://github.com/Byloth/clay-vue/pull/6) | Vue 3 · TypeScript |
 
 ## Stack
 
