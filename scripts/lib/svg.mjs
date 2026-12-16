@@ -68,6 +68,7 @@ export function cardFrame({ width, height, panel = false, stars = 48 }) {
     radial('orb-silver', COLORS.accent, 0.2),
     radial('orb-ice', COLORS.cosmicBlue, 0.15),
     radial('orb-slate', COLORS.muted, 0.18),
+    '<filter id="nebula-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>',
     `<clipPath id="card-clip"><rect width="${width}" height="${height}" rx="${CARD_RADIUS}"/></clipPath>`,
     '</defs>',
   ].join('');
@@ -77,6 +78,10 @@ export function cardFrame({ width, height, panel = false, stars = 48 }) {
     `<ellipse cx="${width * 0.22}" cy="0" rx="${width * 0.3}" ry="${height * 0.6}" fill="url(#orb-silver)"/>`,
     `<ellipse cx="${width * 0.55}" cy="${height}" rx="${width * 0.28}" ry="${height * 0.35}" fill="url(#orb-ice)"/>`,
     `<ellipse cx="${width}" cy="${height * 0.85}" rx="${width * 0.16}" ry="${height * 0.45}" fill="url(#orb-slate)"/>`,
+    '<g filter="url(#nebula-blur)" opacity=".42">',
+    `<ellipse cx="${width * 0.72}" cy="${height * 0.28}" rx="${width * 0.18}" ry="${height * 0.22}" fill="${COLORS.cosmicBlue}" fill-opacity=".22" transform="rotate(-18 ${(width * 0.72).toFixed(1)} ${(height * 0.28).toFixed(1)})"/>`,
+    `<ellipse cx="${width * 0.34}" cy="${height * 0.72}" rx="${width * 0.2}" ry="${height * 0.16}" fill="${COLORS.accent}" fill-opacity=".14" transform="rotate(14 ${(width * 0.34).toFixed(1)} ${(height * 0.72).toFixed(1)})"/>`,
+    '</g>',
     generateStarfield(width, height, stars),
     '</g>',
   ].join('');

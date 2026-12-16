@@ -6,7 +6,7 @@ const HEIGHT = 264;
 const AVATAR = { cx: 120, cy: 108, r: 54 };
 const TEXT_X = 198;
 const PILL = { y: 186, height: 32, minWidth: 96, padding: 44, gap: 14, startX: 64, fontSize: 14 };
-const TELEMETRY = { cx: CARD_WIDTH - 142, cy: 108, r: 52 };
+const TELEMETRY = { cx: CARD_WIDTH - 138, cy: 108, r: 62 };
 
 const HERO_STYLE = `
 .orbit-spin{transform-origin:${TELEMETRY.cx}px ${TELEMETRY.cy}px;animation:orbit-spin 26s linear infinite}
@@ -72,7 +72,7 @@ function renderTelemetry(calendar) {
     '</g>',
     `<circle cx="${TELEMETRY.cx}" cy="${TELEMETRY.cy}" r="${TELEMETRY.r}" fill="${COLORS.surface}" fill-opacity=".68" stroke="url(#chrome-stroke)" stroke-opacity=".5"/>`,
     `<text x="${TELEMETRY.cx}" y="${TELEMETRY.cy + 6}" text-anchor="middle" font-size="38" font-weight="800" fill="url(#chrome-text)">${formatCompact(calendar.total)}</text>`,
-    `<text x="${TELEMETRY.cx}" y="${TELEMETRY.cy + 27}" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2.2" fill="${COLORS.accentSoft}">CONTRIBUTIONS</text>`,
+    `<text x="${TELEMETRY.cx}" y="${TELEMETRY.cy + 27}" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="1.8" fill="${COLORS.accentSoft}">CONTRIBUTIONS</text>`,
     `<text class="mono" x="${TELEMETRY.cx}" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="${COLORS.cosmicIce}">${formatNumber(calendar.activeDays)} active days</text>`,
     '</g>',
   ].join('');
